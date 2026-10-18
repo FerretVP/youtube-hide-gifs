@@ -6,25 +6,29 @@
  *
  * YouTube renders a comment GIF as an image attachment whose src points to an
  * animated webp on i.ytimg.com, e.g. ".../c_exp/...webp_animated_original_aspect_ratio.webp".
- * The whole attachment is hidden so no empty placeholder box is left behind.
  * Static image attachments (if any) are kept.
+ *
+ * YouTube reuses comment elements and can keep a stale attachment from an
+ * earlier comment, hidden with display: none. content.js marks only the
+ * attachments YouTube actually shows with .ythg-gif.
  */
 
-html[data-ythg-mode="reveal"] ytw-comment-image-attachment-view-model:has(img[src*="animated"]):not(.ythg-revealed) {
+/* Hide the attachment's contents, not the element itself, so the element's
+   own display keeps telling content.js whether YouTube shows it. */
+html[data-ythg-mode="reveal"] ytw-comment-image-attachment-view-model:has(img[src*="animated"]):not(.ythg-revealed) > * {
   display: none !important;
 }
 
 /* A GIF in a top-level comment hides the whole thread, replies included.
    Top-level comments are the ones outside ytd-comment-replies-renderer. */
 html[data-ythg-mode="hide-comment"] ytd-comment-thread-renderer:has(
-  ytd-comment-view-model:not(ytd-comment-replies-renderer ytd-comment-view-model)
-    ytw-comment-image-attachment-view-model img[src*="animated"]
+  ytd-comment-view-model:not(ytd-comment-replies-renderer ytd-comment-view-model) .ythg-gif
 ) {
   display: none !important;
 }
 
 /* A GIF in a reply hides only that reply. */
-html[data-ythg-mode="hide-comment"] ytd-comment-view-model:has(ytw-comment-image-attachment-view-model img[src*="animated"]) {
+html[data-ythg-mode="hide-comment"] ytd-comment-view-model:has(.ythg-gif) {
   display: none !important;
 }
 

@@ -1,6 +1,6 @@
-// Applies the mode chosen in the popup. Hiding itself is pure CSS (content.css);
-// this script only sets the mode attribute and, in "reveal" mode, adds
-// a "Show GIF" button next to every hidden GIF.
+// Applies the mode chosen in the popup. Hiding itself is CSS (content.css);
+// this script sets the mode attribute, marks GIFs that YouTube actually shows
+// with .ythg-gif and, in "reveal" mode, adds a "Show GIF" button next to them.
 
 const MODES = ["off", "reveal", "hide-comment"];
 const DEFAULT_MODE = "reveal";
@@ -15,6 +15,9 @@ const ATTACHMENT = "ytw-comment-image-attachment-view-model";
 const GIF_IMG = 'img[src*="animated"]';
 const BUTTON_CLASS = "ythg-reveal-btn";
 const REVEALED_CLASS = "ythg-revealed";
+const GIF_CLASS = "ythg-gif";
+// Modes that need GIFs marked by scan().
+const SCAN_MODES = ["reveal", "hide-comment"];
 
 let mode = DEFAULT_MODE;
 // Until the user picks a language in the popup, follow the browser's.
@@ -37,7 +40,7 @@ function syncModeAttribute() {
 function apply(newMode) {
   mode = newMode;
   syncModeAttribute();
-  if (mode === "reveal") scheduleScan();
+  if (SCAN_MODES.includes(mode)) scheduleScan();
 }
 
 function setButtonText(button, revealed) {
@@ -68,9 +71,19 @@ function addRevealButton(attachment) {
   return button;
 }
 
+// YouTube reuses comment elements and can keep a stale attachment from an
+// earlier comment, hidden with display: none. Only count GIFs it really shows.
+// (content.css hides the attachment's contents, never the element itself,
+// so its display here is always YouTube's own.)
+function shownGif(attachment) {
+  const img = attachment.querySelector(GIF_IMG);
+  return img && getComputedStyle(attachment).display !== "none" ? img : null;
+}
+
 function scan() {
   for (const attachment of document.querySelectorAll(ATTACHMENT)) {
-    const img = attachment.querySelector(GIF_IMG);
+    const img = shownGif(attachment);
+    attachment.classList.toggle(GIF_CLASS, Boolean(img));
     let button = attachment.previousElementSibling;
     if (!button?.classList.contains(BUTTON_CLASS)) button = null;
 
@@ -87,7 +100,7 @@ function scan() {
       if (button) setButtonText(button, false);
     }
 
-    if (!button) addRevealButton(attachment);
+    if (!button && mode === "reveal") addRevealButton(attachment);
   }
 }
 
@@ -106,12 +119,13 @@ apply(DEFAULT_MODE);
 
 new MutationObserver(() => {
   syncModeAttribute();
-  if (mode === "reveal") scheduleScan();
+  if (SCAN_MODES.includes(mode)) scheduleScan();
 }).observe(document, {
   childList: true,
   subtree: true,
   attributes: true,
-  attributeFilter: ["src", "data-ythg-mode"],
+  // class/style/hidden: YouTube shows or hides a reused attachment this way.
+  attributeFilter: ["src", "class", "style", "hidden", "data-ythg-mode"],
 });
 
 chrome.storage.sync.get({ mode: null, enabled: null, lang: null }, (stored) => {
