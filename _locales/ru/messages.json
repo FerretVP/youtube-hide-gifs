@@ -1,0 +1,35 @@
+{
+  "langCode": {
+    "message": "ru"
+  },
+  "showGif": {
+    "message": "Показать GIF"
+  },
+  "hideGif": {
+    "message": "Скрыть GIF"
+  },
+  "groupLabel": {
+    "message": "GIF в комментариях"
+  },
+  "modeOff": {
+    "message": "Показывать"
+  },
+  "modeReveal": {
+    "message": "По кнопке"
+  },
+  "modeHideComment": {
+    "message": "Скрыть"
+  },
+  "descriptionOff": {
+    "message": "GIF показываются как обычно."
+  },
+  "descriptionReveal": {
+    "message": "GIF скрыты. Нажмите «Показать GIF», чтобы просмотреть их."
+  },
+  "descriptionHideComment": {
+    "message": "Комментарии с GIF скрыты целиком, вместе с ответами."
+  },
+  "reportBug": {
+    "message": "Сообщить об ошибке"
+  }
+}

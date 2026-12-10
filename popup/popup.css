@@ -19,7 +19,7 @@ body {
 /* Header */
 
 header {
-  padding: 16px 16px 14px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -36,32 +36,10 @@ h1 img {
   border-radius: 5px;
 }
 
-.byline {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.byline a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.byline a:hover {
-  color: var(--text);
-}
-
-.byline svg {
-  color: var(--text);
-}
-
 /* Settings */
 
 main {
-  padding: 14px 16px;
+  padding: 13px 16px 14px;
 }
 
 /* Segmented control: a dark track with the selected option raised as a blue pill. */
@@ -69,6 +47,7 @@ main {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2px;
+  margin: 0 0 3px;
   padding: 3px;
   border-radius: 10px;
   background: var(--track);
@@ -88,7 +67,7 @@ main {
 
 .segmented span {
   display: block;
-  padding: 7px 4px;
+  padding: 10px 4px;
   border-radius: 7px;
   color: var(--muted);
   font-size: 13px;
@@ -134,35 +113,25 @@ footer {
   font-size: 11px;
 }
 
-/* Language switch: two small text badges, the active one highlighted. */
-.lang {
+.credits {
   display: flex;
+  gap: 6px;
+}
+
+footer a {
+  display: inline-flex;
+  align-items: center;
   gap: 4px;
+  color: inherit;
+  text-decoration: none;
 }
 
-.lang button {
-  padding: 2px 6px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  cursor: pointer;
-}
-
-.lang button:hover {
+footer a:hover {
   color: var(--text);
 }
 
-.lang button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
-}
-
-.lang button:focus-visible {
+footer a:focus-visible {
   outline: 2px solid var(--accent-hover);
-  outline-offset: 1px;
+  outline-offset: 2px;
+  border-radius: 3px;
 }

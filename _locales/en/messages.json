@@ -1,0 +1,35 @@
+{
+  "langCode": {
+    "message": "en"
+  },
+  "showGif": {
+    "message": "Show GIF"
+  },
+  "hideGif": {
+    "message": "Hide GIF"
+  },
+  "groupLabel": {
+    "message": "GIFs in comments"
+  },
+  "modeOff": {
+    "message": "Show"
+  },
+  "modeReveal": {
+    "message": "On click"
+  },
+  "modeHideComment": {
+    "message": "Hide"
+  },
+  "descriptionOff": {
+    "message": "GIFs are shown as usual."
+  },
+  "descriptionReveal": {
+    "message": "GIFs are hidden. Click “Show GIF” to view them."
+  },
+  "descriptionHideComment": {
+    "message": "Comments with GIFs are hidden entirely, replies included."
+  },
+  "reportBug": {
+    "message": "Report a bug"
+  }
+}
