@@ -1,0 +1,35 @@
+{
+  "langCode": {
+    "message": "uk"
+  },
+  "showGif": {
+    "message": "Показати GIF"
+  },
+  "hideGif": {
+    "message": "Сховати GIF"
+  },
+  "groupLabel": {
+    "message": "GIF у коментарях"
+  },
+  "modeOff": {
+    "message": "Показувати"
+  },
+  "modeReveal": {
+    "message": "За кнопкою"
+  },
+  "modeHideComment": {
+    "message": "Сховати"
+  },
+  "descriptionOff": {
+    "message": "GIF показуються як зазвичай."
+  },
+  "descriptionReveal": {
+    "message": "GIF приховані. Натисніть «Показати GIF», щоб переглянути їх."
+  },
+  "descriptionHideComment": {
+    "message": "Коментарі з GIF приховані повністю, разом із відповідями."
+  },
+  "reportBug": {
+    "message": "Повідомити про помилку"
+  }
+}

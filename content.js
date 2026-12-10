@@ -4,12 +4,11 @@
 
 const MODES = ["off", "reveal", "hide-comment"];
 const DEFAULT_MODE = "reveal";
-const LANGS = ["ru", "en"];
 
-const BUTTON_TEXT = {
-  ru: { show: "Показать GIF", hide: "Скрыть GIF" },
-  en: { show: "Show GIF", hide: "Hide GIF" },
-};
+// Chrome picks the language itself (see _locales); English is the fallback.
+// Read once: chrome.i18n stops working in open tabs after an update.
+const SHOW_TEXT = chrome.i18n.getMessage("showGif");
+const HIDE_TEXT = chrome.i18n.getMessage("hideGif");
 
 const ATTACHMENT = "ytw-comment-image-attachment-view-model";
 const GIF_IMG = 'img[src*="animated"]';
@@ -20,8 +19,6 @@ const GIF_CLASS = "ythg-gif";
 const SCAN_MODES = ["reveal", "hide-comment"];
 
 let mode = DEFAULT_MODE;
-// Until the user picks a language in the popup, follow the browser's.
-let lang = chrome.i18n.getUILanguage().startsWith("ru") ? "ru" : "en";
 
 // Older versions stored a boolean "enabled" instead of a mode, or the
 // removed "hide" mode; both fall back to the default.
@@ -44,15 +41,7 @@ function apply(newMode) {
 }
 
 function setButtonText(button, revealed) {
-  button.textContent = revealed ? BUTTON_TEXT[lang].hide : BUTTON_TEXT[lang].show;
-}
-
-function setLang(newLang) {
-  if (!LANGS.includes(newLang)) return;
-  lang = newLang;
-  for (const button of document.querySelectorAll(`.${BUTTON_CLASS}`)) {
-    setButtonText(button, button.nextElementSibling?.classList.contains(REVEALED_CLASS));
-  }
+  button.textContent = revealed ? HIDE_TEXT : SHOW_TEXT;
 }
 
 function addRevealButton(attachment) {
@@ -117,9 +106,15 @@ function scheduleScan() {
 // Use the default until the saved setting is read, to avoid a flash of GIFs.
 apply(DEFAULT_MODE);
 
-new MutationObserver(() => {
+// Attribute changes matter only inside comments: during playback the player
+// changes its styles almost every frame.
+function isRelevant({ type, target }) {
+  return type === "childList" || target.closest("ytd-comment-view-model") !== null;
+}
+
+new MutationObserver((mutations) => {
   syncModeAttribute();
-  if (SCAN_MODES.includes(mode)) scheduleScan();
+  if (SCAN_MODES.includes(mode) && mutations.some(isRelevant)) scheduleScan();
 }).observe(document, {
   childList: true,
   subtree: true,
@@ -128,13 +123,11 @@ new MutationObserver(() => {
   attributeFilter: ["src", "class", "style", "hidden", "data-ythg-mode"],
 });
 
-chrome.storage.sync.get({ mode: null, enabled: null, lang: null }, (stored) => {
-  setLang(stored.lang);
+chrome.storage.sync.get({ mode: null, enabled: null }, (stored) => {
   apply(readMode(stored));
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "sync") return;
-  if ("lang" in changes) setLang(changes.lang.newValue);
   if ("mode" in changes) apply(readMode({ mode: changes.mode.newValue }));
 });
