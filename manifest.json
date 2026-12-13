@@ -1,10 +1,15 @@
 {
   "manifest_version": 3,
   "name": "GIF Hider for YouTube",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "minimum_chrome_version": "105",
   "default_locale": "en",
   "description": "Hides GIFs in YouTube comments.",
-  "permissions": ["storage"],
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",

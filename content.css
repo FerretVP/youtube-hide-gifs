@@ -48,12 +48,23 @@ html[data-ythg-mode="reveal"] .ythg-reveal-btn {
   padding: 4px 12px;
   border: 0;
   border-radius: 16px;
-  background: var(--yt-spec-badge-chip-background, rgba(0, 0, 0, 0.05));
-  color: var(--yt-spec-text-primary, #0f0f0f);
+  background: rgba(0, 0, 0, 0.05);
+  color: #0f0f0f;
   font: 500 1.2rem/1.8rem Roboto, Arial, sans-serif;
   cursor: pointer;
 }
 
 html[data-ythg-mode="reveal"] .ythg-reveal-btn:hover {
-  background: var(--yt-spec-button-chip-background-hover, rgba(0, 0, 0, 0.1));
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* YouTube sets <html dark> in the dark theme. Its own color variables get
+   renamed from time to time, so the colors are spelled out here. */
+html[dark][data-ythg-mode="reveal"] .ythg-reveal-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f1f1;
+}
+
+html[dark][data-ythg-mode="reveal"] .ythg-reveal-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
